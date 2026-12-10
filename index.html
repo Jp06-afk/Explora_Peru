@@ -1,0 +1,536 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explora Perú - Plataforma Turística</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand">
+      <strong>Explora Perú</strong>
+      <span id="user-greeting" class="user-badge">Modo: Visitante</span>
+    </div>
+    <nav class="hotbar" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-view="inicio">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Inicio</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="explorar">
+        <span class="nav-icon" aria-hidden="true">🧭</span>
+        <span class="nav-label">Explorar</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="familiar">
+        <span class="nav-icon" aria-hidden="true">👨‍👩‍👧‍👦</span>
+        <span class="nav-label">Viaje familiar</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="accesible">
+        <span class="nav-icon" aria-hidden="true">♿</span>
+        <span class="nav-label">Turismo accesible</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="perfil">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span class="nav-label">Perfil</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="global-feedback" class="feedback-bar" role="status" aria-live="polite"></div>
+
+    <!-- MÓDULO: INICIO -->
+    <section id="view-inicio" class="view-section active">
+      <div class="card hero-card">
+        <h1>Bienvenido a Explora Perú</h1>
+        <p>Planifica tu viaje por el Perú con herramientas adaptadas a tus necesidades, presupuesto y preferencias de accesibilidad. Todos los precios, horarios, reservas y condiciones mostrados son ficticios para fines de demostración.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h2>Jóvenes y viajeros independientes</h2>
+          <p>Busca destinos según presupuesto e intereses, guarda favoritos y organiza un itinerario sin cruces de horarios.</p>
+          <button type="button" class="btn btn-primary" data-goto="explorar">Ir a Explorar</button>
+        </article>
+        <article class="card">
+          <h2>Familias con niños</h2>
+          <p>Filtra alojamientos seguros por capacidad y servicios, compara condiciones y gestiona reservas familiares.</p>
+          <button type="button" class="btn btn-primary" data-goto="familiar">Ir a Viaje familiar</button>
+        </article>
+        <article class="card">
+          <h2>Adultos mayores</h2>
+          <p>Verifica condiciones de accesibilidad según tus preferencias de movilidad y organiza un plan cómodo.</p>
+          <button type="button" class="btn btn-primary" data-goto="accesible">Ir a Turismo accesible</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- MÓDULO: SEGMENTO 1 (EXPLORAR) -->
+    <section id="view-explorar" class="view-section">
+      <header class="section-header">
+        <h1>Descubre tu próximo destino</h1>
+        <p>Busca rutas económicas, guarda tus opciones preferidas y arma tu itinerario editable.</p>
+      </header>
+
+      <!-- Buscador y Filtros -->
+      <div class="card filter-bar">
+        <div class="form-group">
+          <label for="s1-search">Buscar destino</label>
+          <input type="text" id="s1-search" placeholder="Ej. Cusco, Huaraz...">
+        </div>
+        <div class="form-group">
+          <label for="s1-budget">Presupuesto máx. (S/)</label>
+          <select id="s1-budget">
+            <option value="9999">Todos</option>
+            <option value="250">Hasta S/ 250</option>
+            <option value="400">Hasta S/ 400</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="s1-interest">Interés</label>
+          <select id="s1-interest">
+            <option value="">Todos</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Cultura">Cultura</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="s1-clear-filters" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Dos tarjetas de destinos -->
+      <div id="s1-cards-container" class="grid-2"></div>
+
+      <!-- Panel izquierdo (Guardados) y derecho (Itinerario editable) -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>Destinos guardados</h2>
+          <ul id="s1-saved-list" class="item-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Itinerario editable</h2>
+          <form id="s1-itinerary-form" class="inline-form">
+            <div class="form-group">
+              <label for="s1-itin-dest">Destino</label>
+              <select id="s1-itin-dest" required></select>
+            </div>
+            <div class="form-group">
+              <label for="s1-itin-date">Fecha</label>
+              <input type="date" id="s1-itin-date" required>
+            </div>
+            <div class="form-group">
+              <label for="s1-itin-start">Inicio</label>
+              <input type="time" id="s1-itin-start" value="09:00" required>
+            </div>
+            <div class="form-group">
+              <label for="s1-itin-end">Fin</label>
+              <input type="time" id="s1-itin-end" value="13:00" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar</button>
+          </form>
+          <div id="s1-itin-feedback" class="inline-msg"></div>
+          <ul id="s1-itinerary-list" class="item-list"></ul>
+        </div>
+      </div>
+
+      <!-- Tarjeta de IA inferior -->
+      <aside class="card ai-card" aria-label="Recomendador inteligente de destinos">
+        <div class="ai-header">
+          <h2>Asistente inteligente de destinos (Simulación)</h2>
+          <span class="badge-sim">Reglas locales</span>
+        </div>
+        <p class="sim-note">Limitación: Recomendación basada únicamente en reglas simples de presupuesto, interés y disponibilidad ficticia.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label for="s1-ai-budget">Presupuesto máx. (S/)</label>
+            <input type="number" id="s1-ai-budget" value="300" min="100" step="50">
+          </div>
+          <div class="form-group">
+            <label for="s1-ai-interest">Interés principal</label>
+            <select id="s1-ai-interest">
+              <option value="Aventura">Aventura</option>
+              <option value="Cultura">Cultura</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s1-ai-avail">Disponibilidad</label>
+            <select id="s1-ai-avail">
+              <option value="Fin de semana">Fin de semana</option>
+              <option value="3 días">3 días</option>
+            </select>
+          </div>
+          <button type="button" id="s1-ai-calc" class="btn btn-secondary">Recalcular</button>
+        </div>
+        <div id="s1-ai-result" class="ai-result-box"></div>
+      </aside>
+    </section>
+
+    <!-- MÓDULO: SEGMENTO 2 (VIAJE FAMILIAR) -->
+    <section id="view-familiar" class="view-section">
+      <header class="section-header">
+        <h1>Planifica tu viaje familiar</h1>
+        <p>Encuentra alojamientos seguros para niños, compara condiciones y gestiona tus reservas.</p>
+      </header>
+
+      <!-- Buscador y Filtros -->
+      <div class="card filter-bar">
+        <div class="form-group">
+          <label for="s2-search">Buscar alojamiento</label>
+          <input type="text" id="s2-search" placeholder="Ej. Valle Sagrado, Paracas...">
+        </div>
+        <div class="form-group">
+          <label for="s2-price">Precio máx./noche (S/)</label>
+          <select id="s2-price">
+            <option value="9999">Todos</option>
+            <option value="350">Hasta S/ 350</option>
+            <option value="500">Hasta S/ 500</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="s2-capacity">Capacidad mínima</label>
+          <select id="s2-capacity">
+            <option value="1">Cualquiera</option>
+            <option value="4">4+ personas</option>
+            <option value="6">6+ personas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="s2-service">Servicio</label>
+          <select id="s2-service">
+            <option value="">Todos</option>
+            <option value="Zona infantil">Zona infantil</option>
+            <option value="Cocina equipada">Cocina equipada</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="s2-clear-filters" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Dos tarjetas de alojamientos -->
+      <div id="s2-cards-container" class="grid-2"></div>
+
+      <!-- Tabla comparativa -->
+      <div class="card">
+        <h2>Tabla comparativa de alojamientos</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Alojamiento</th>
+                <th>Precio/noche</th>
+                <th>Capacidad</th>
+                <th>Ubicación</th>
+                <th>Servicios</th>
+                <th>Cancelación</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="s2-compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel de reservas con estados -->
+      <div class="card">
+        <h2>Panel de reservas familiares</h2>
+        <ul id="s2-bookings-list" class="item-list"></ul>
+      </div>
+
+      <!-- Tarjeta de IA inferior -->
+      <aside class="card ai-card" aria-label="Recomendador inteligente de alojamientos">
+        <div class="ai-header">
+          <h2>Asistente inteligente familiar (Simulación)</h2>
+          <span class="badge-sim">Reglas locales</span>
+        </div>
+        <p class="sim-note">Limitación: Evalúa únicamente presupuesto, cantidad de integrantes y servicios ficticios registrados.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label for="s2-ai-budget">Presupuesto máx. (S/)</label>
+            <input type="number" id="s2-ai-budget" value="400" min="150" step="50">
+          </div>
+          <div class="form-group">
+            <label for="s2-ai-members">Integrantes</label>
+            <input type="number" id="s2-ai-members" value="4" min="2" max="10">
+          </div>
+          <div class="form-group">
+            <label for="s2-ai-service">Servicio requerido</label>
+            <select id="s2-ai-service">
+              <option value="Zona infantil">Zona infantil</option>
+              <option value="Cocina equipada">Cocina equipada</option>
+            </select>
+          </div>
+          <button type="button" id="s2-ai-calc" class="btn btn-secondary">Recalcular</button>
+        </div>
+        <div id="s2-ai-result" class="ai-result-box"></div>
+      </aside>
+    </section>
+
+    <!-- MÓDULO: SEGMENTO 3 (TURISMO ACCESIBLE) -->
+    <section id="view-accesible" class="view-section large-ui">
+      <header class="section-header">
+        <h1>Viaja con comodidad y confianza</h1>
+        <p>Configura tus preferencias de accesibilidad, verifica compatibilidad y organiza tu plan de viaje.</p>
+      </header>
+
+      <!-- Filtros -->
+      <div class="card filter-bar">
+        <div class="form-group">
+          <label for="s3-difficulty">Dificultad</label>
+          <select id="s3-difficulty">
+            <option value="">Todas</option>
+            <option value="Baja">Baja</option>
+            <option value="Moderada">Moderada</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="s3-access">Accesibilidad</label>
+          <select id="s3-access">
+            <option value="">Todas</option>
+            <option value="Rampas">Rampas</option>
+            <option value="Sin escaleras">Sin escaleras</option>
+            <option value="Descansos frecuentes">Descansos frecuentes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="s3-location">Ubicación</label>
+          <select id="s3-location">
+            <option value="">Todas</option>
+            <option value="Lima">Lima</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Cusco">Cusco</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="s3-clear-filters" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Panel izquierdo (Preferencias editables) y derecho (Selector + Botón verificar) -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Preferencias de accesibilidad</h2>
+          <p class="help-text">Marca tus requerimientos actuales antes de verificar:</p>
+          <div class="checkbox-group" id="s3-prefs-group">
+            <label class="large-check"><input type="checkbox" value="Rampas" checked> Acceso con rampas</label>
+            <label class="large-check"><input type="checkbox" value="Sin escaleras" checked> Recorrido sin escaleras</label>
+            <label class="large-check"><input type="checkbox" value="Descansos frecuentes"> Zonas de descanso frecuentes</label>
+            <label class="large-check"><input type="checkbox" value="Asistencia guía"> Guía de apoyo especializado</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Seleccionar actividad a verificar</h2>
+          <div class="form-group">
+            <label for="s3-activity-select">Actividad turística</label>
+            <select id="s3-activity-select"></select>
+          </div>
+          <button type="button" id="s3-verify-btn" class="btn btn-accent btn-large">Verificar accesibilidad</button>
+          <div id="s3-verify-error" class="inline-msg"></div>
+        </div>
+      </div>
+
+      <!-- Panel de resultados con barra de condiciones compatibles y pendientes -->
+      <div id="s3-verification-panel" class="card">
+        <h2>Resultado de verificación de compatibilidad</h2>
+        <p id="s3-verify-summary">Selecciona tus preferencias y una actividad, luego presiona "Verificar accesibilidad".</p>
+        <div class="progress-wrapper" aria-label="Porcentaje de condiciones compatibles">
+          <div id="s3-progress-bar" class="progress-fill" style="width: 0%;">0%</div>
+        </div>
+        <p class="disclaimer-text">Aviso: Esta barra representa únicamente la coincidencia entre tus preferencias seleccionadas y los datos ficticios registrados. No garantiza accesibilidad real en el sitio.</p>
+        <div id="s3-verify-details" class="grid-2"></div>
+      </div>
+
+      <!-- Tres tarjetas de actividades -->
+      <h2>Actividades disponibles</h2>
+      <div id="s3-cards-container" class="grid-3"></div>
+
+      <!-- Plan de viaje editable -->
+      <div class="card">
+        <h2>Plan de viaje accesible editable</h2>
+        <ul id="s3-plan-list" class="item-list"></ul>
+      </div>
+
+      <!-- Tarjeta de IA inferior -->
+      <aside class="card ai-card" aria-label="Recomendador inteligente de actividades accesibles">
+        <div class="ai-header">
+          <h2>Asistente inteligente de accesibilidad (Simulación)</h2>
+          <span class="badge-sim">Reglas locales</span>
+        </div>
+        <p class="sim-note">Limitación: Sugiere actividades según coincidencias simples de movilidad, dificultad y apoyo ficticios.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label for="s3-ai-mobility">Movilidad</label>
+            <select id="s3-ai-mobility">
+              <option value="Rampas">Requiere rampas</option>
+              <option value="Sin escaleras">Sin escaleras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s3-ai-diff">Dificultad máxima</label>
+            <select id="s3-ai-diff">
+              <option value="Baja">Baja</option>
+              <option value="Moderada">Moderada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s3-ai-support">Servicio de apoyo</label>
+            <select id="s3-ai-support">
+              <option value="Descansos frecuentes">Descansos frecuentes</option>
+              <option value="Asistencia guía">Asistencia guía</option>
+            </select>
+          </div>
+          <button type="button" id="s3-ai-calc" class="btn btn-secondary">Recalcular</button>
+        </div>
+        <div id="s3-ai-result" class="ai-result-box"></div>
+      </aside>
+    </section>
+
+    <!-- MÓDULO: PERFIL Y REGISTRO LOCAL -->
+    <section id="view-perfil" class="view-section">
+      <header class="section-header">
+        <h1>Perfil y Registro Local</h1>
+        <p>Simulación local almacenada exclusivamente en este navegador (localStorage). No se utilizan contraseñas reales ni servidores externos.</p>
+      </header>
+
+      <!-- Estado no autenticado / Registro e Inicio de sesión -->
+      <div id="profile-auth-container" class="grid-2">
+        <div class="card">
+          <h2>Crear cuenta local desde cero</h2>
+          <form id="register-form">
+            <div class="form-group">
+              <label for="reg-name">Nombre completo *</label>
+              <input type="text" id="reg-name" required placeholder="Ej. Ana Torres">
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Correo electrónico *</label>
+              <input type="email" id="reg-email" required placeholder="Ej. ana@ejemplo.com">
+            </div>
+            <div class="form-group">
+              <label for="reg-segment">Segmento principal *</label>
+              <select id="reg-segment" required>
+                <option value="explorar">Jóvenes / Viajero independiente</option>
+                <option value="familiar">Familias con niños</option>
+                <option value="accesible">Adultos mayores</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-pref">Preferencia inicial (Presupuesto S/ o condición)</label>
+              <input type="text" id="reg-pref" placeholder="Ej. 300 o Rampas">
+            </div>
+            <button type="submit" class="btn btn-primary">Revisar datos</button>
+          </form>
+
+          <!-- Paso de revisión y confirmación -->
+          <div id="register-review-box" class="review-box hidden">
+            <h3>Revisa y confirma tus datos</h3>
+            <p id="review-summary"></p>
+            <div class="btn-row">
+              <button type="button" id="reg-confirm-btn" class="btn btn-accent">Confirmar registro</button>
+              <button type="button" id="reg-edit-btn" class="btn btn-secondary">Corregir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ingresar con cuenta registrada</h2>
+          <p>Si ya registraste un perfil local en este navegador, ingresa tu correo para restaurar tu sesión.</p>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Correo registrado *</label>
+              <input type="email" id="login-email" required placeholder="Ej. ana@ejemplo.com">
+            </div>
+            <button type="submit" class="btn btn-primary">Iniciar sesión local</button>
+          </form>
+          <hr class="divider">
+          <p>¿Solo deseas explorar sin guardar cuenta?</p>
+          <button type="button" id="guest-mode-btn" class="btn btn-secondary">Continuar como visitante</button>
+        </div>
+      </div>
+
+      <!-- Estado autenticado / Edición de perfil -->
+      <div id="profile-active-container" class="card hidden">
+        <div class="profile-header">
+          <div>
+            <h2 id="prof-display-name">Usuario</h2>
+            <span class="badge-sim">Cuenta local activa</span>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+
+        <form id="edit-profile-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="edit-name">Nombre completo</label>
+              <input type="text" id="edit-name" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-email">Correo electrónico</label>
+              <input type="email" id="edit-email" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-segment">Segmento preferido</label>
+              <select id="edit-segment">
+                <option value="explorar">Jóvenes / Viajero independiente</option>
+                <option value="familiar">Familias con niños</option>
+                <option value="accesible">Adultos mayores</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-pref">Preferencia guardada (Presupuesto S/ o condición)</label>
+              <input type="text" id="edit-pref">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE RESERVA FAMILIAR (SEGMENTO 2) -->
+  <dialog id="booking-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-hotel-title">Reservar alojamiento</h2>
+        <button type="button" id="modal-close-btn" class="btn-icon" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <form id="booking-form">
+        <input type="hidden" id="book-hotel-id">
+        <div class="form-group">
+          <label for="book-checkin">Fecha de ingreso *</label>
+          <input type="date" id="book-checkin" required>
+        </div>
+        <div class="form-group">
+          <label for="book-checkout">Fecha de salida *</label>
+          <input type="date" id="book-checkout" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="book-adults">Adultos *</label>
+            <input type="number" id="book-adults" value="2" min="1" max="8" required>
+          </div>
+          <div class="form-group">
+            <label for="book-children">Niños *</label>
+            <input type="number" id="book-children" value="2" min="0" max="6" required>
+          </div>
+        </div>
+        <div id="book-restrictions-info" class="info-box"></div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="book-auth-check" required>
+          Autorizo y confirmo los datos de esta reserva simulada y acepto las restricciones para niños.
+        </label>
+        <div id="booking-error" class="inline-msg"></div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-accent">Confirmar reserva</button>
+          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
